@@ -1,0 +1,189 @@
+/* Fonts loaded via next/font in layout.tsx — no @import needed */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080808;
+  --s1: #0f0f0f;
+  --s2: #161616;
+  --s3: #1e1e1e;
+  --b1: #222;
+  --b2: #2e2e2e;
+  --b3: #444;
+  --t1: #ede8df;
+  --t2: #9a9388;
+  --t3: #5a554e;
+  --t4: #38342e;
+  --gold: #d4920a;
+  --gold2: #f0b020;
+  --red: #c0312a;
+  --green: #1a6e35;
+}
+
+html, body { height: 100%; background: var(--bg); color: var(--t1); }
+
+body { font-family: var(--font-crimson), Georgia, serif; }
+
+*::-webkit-scrollbar { width: 4px; }
+*::-webkit-scrollbar-track { background: var(--bg); }
+*::-webkit-scrollbar-thumb { background: var(--b2); border-radius: 2px; }
+
+.serif  { font-family: var(--font-playfair), Georgia, serif; }
+.crimson{ font-family: var(--font-crimson), Georgia, serif; }
+.mono   { font-family: var(--font-jetbrains), monospace; }
+
+/* ── Animations ── */
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ticker  { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes glow    { 0%,100% { box-shadow: 0 0 0 0 rgba(212,146,10,0.35); } 50% { box-shadow: 0 0 0 5px rgba(212,146,10,0); } }
+@keyframes pulse   { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+.fade-up { animation: fadeUp 0.4s ease forwards; opacity: 0; }
+.fade-in { animation: fadeIn 0.25s ease forwards; }
+
+/* ── Form elements ── */
+input, textarea, select {
+  font-family: var(--font-crimson), Georgia, serif;
+  background: var(--s2);
+  border: 1px solid var(--b2);
+  color: var(--t1);
+  padding: 10px 14px;
+  font-size: 15px;
+  outline: none;
+  border-radius: 1px;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+select option { background: var(--s1); }
+::placeholder { color: var(--t3); font-style: italic; }
+button { cursor: pointer; font-family: var(--font-jetbrains), monospace; }
+a { text-decoration: none; color: inherit; }
+
+/* ── Clerk overrides — match our dark theme ── */
+.cl-rootBox, .cl-card {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.cl-headerTitle {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 22px !important;
+  color: var(--t1) !important;
+  font-weight: 700 !important;
+}
+.cl-headerSubtitle {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  color: var(--t3) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.cl-socialButtonsBlockButton {
+  background: var(--s2) !important;
+  border: 1px solid var(--b2) !important;
+  color: var(--t2) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  border-radius: 1px !important;
+  transition: all 0.15s !important;
+}
+.cl-socialButtonsBlockButton:hover {
+  border-color: var(--gold) !important;
+  color: var(--t1) !important;
+}
+.cl-socialButtonsBlockButtonText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+}
+.cl-dividerLine { background: var(--b2) !important; }
+.cl-dividerText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 9px !important;
+  color: var(--t4) !important;
+  letter-spacing: 0.1em !important;
+}
+.cl-formFieldLabel {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 8px !important;
+  color: var(--gold) !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+}
+.cl-formFieldInput {
+  background: var(--s2) !important;
+  border: 1px solid var(--b2) !important;
+  color: var(--t1) !important;
+  font-family: "Crimson Pro", Georgia, serif !important;
+  font-size: 15px !important;
+  border-radius: 1px !important;
+  padding: 10px 14px !important;
+}
+.cl-formFieldInput:focus {
+  border-color: var(--gold) !important;
+  box-shadow: none !important;
+}
+.cl-formButtonPrimary {
+  background: var(--gold) !important;
+  color: #000 !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.15em !important;
+  border-radius: 1px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.cl-formButtonPrimary:hover { background: var(--gold2) !important; }
+.cl-footerActionLink {
+  color: var(--gold) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+}
+.cl-footerActionText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  color: var(--t3) !important;
+}
+.cl-formFieldErrorText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 9px !important;
+}
+.cl-alertText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+}
+/* UserButton popover */
+.cl-userButtonPopoverCard {
+  background: var(--s1) !important;
+  border: 1px solid var(--b2) !important;
+  border-radius: 1px !important;
+}
+.cl-userButtonPopoverActionButton {
+  color: var(--t2) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+}
+.cl-userButtonPopoverActionButton:hover {
+  background: var(--s2) !important;
+  color: var(--t1) !important;
+}
+.cl-userButtonPopoverActionButtonText {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em !important;
+}
+.cl-userButtonPopoverFooter { border-top: 1px solid var(--b1) !important; }
+.cl-avatarBox { border-radius: 1px !important; border: 1px solid var(--b2) !important; }
+.cl-userPreviewMainIdentifier {
+  color: var(--t1) !important;
+  font-family: "Crimson Pro", serif !important;
+  font-size: 14px !important;
+}
+.cl-userPreviewSecondaryIdentifier {
+  color: var(--t3) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 9px !important;
+}
